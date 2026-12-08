@@ -4,58 +4,52 @@ import { useNavigate, useLocation } from "react-router"
 import { Sun, Moon } from "lucide-react"
 import { useTheme } from "../context/ThemeContext"
 
+const navItems = [
+  { name: "HOME", path: "/" },
+  { name: "PROJECTS", path: "/projects" },
+]
+
 const HeaderNavigation = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const { theme, toggleTheme } = useTheme()
   const [isNavigating, setIsNavigating] = useState(false)
 
-  const navItems = [
-    { name: "HOME", path: "/" },
-    { name: "PROJECTS", path: "/projects" },
-  ]
-
   const handleNavigation = (path: string) => {
-    if (path.startsWith("mailto:")) {
-      window.location.href = path
-      return
-    }
+    if (isNavigating || location.pathname === path) return
 
-    if (location.pathname !== path) {
-      setIsNavigating(true)
-
-      setTimeout(() => {
-        navigate(path)
-        setIsNavigating(false)
-      }, 300)
-    }
+    setIsNavigating(true)
+    setTimeout(() => {
+      navigate(path)
+      setIsNavigating(false)
+    }, 300)
   }
 
   return (
     <>
       <motion.header
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-4 sm:py-6 pointer-events-none"
+        className="sticky top-0 z-50 w-full flex items-center justify-between gap-2 px-4 sm:px-8 py-4 sm:py-6 bg-white/80 dark:bg-[#09090b]/80 backdrop-blur-md transition-colors duration-300"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.5 }}
       >
         <div
-          className="cursor-pointer pointer-events-auto"
+          className="cursor-pointer min-w-0 shrink-0"
           onClick={() => handleNavigation("/")}
         >
-          <span className="text-xs sm:text-sm md:text-base font-bold tracking-widest uppercase select-none text-zinc-900 dark:text-white transition-colors duration-200">
+          <span className="text-xs sm:text-sm md:text-base font-bold tracking-wider sm:tracking-widest uppercase whitespace-nowrap select-none text-zinc-900 dark:text-white transition-colors duration-200">
             Kanchan Basnet
           </span>
         </div>
 
-        <nav className="flex items-center gap-4 sm:gap-7 pointer-events-auto">
+        <nav className="flex items-center gap-3 sm:gap-6 md:gap-7 shrink-0">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path
             return (
               <motion.button
                 key={item.name}
                 onClick={() => handleNavigation(item.path)}
-                className={`relative py-1 text-xs sm:text-sm md:text-base font-bold tracking-widest uppercase cursor-pointer transition-colors duration-200 select-none ${
+                className={`relative py-1 text-xs sm:text-sm md:text-base font-bold tracking-wider sm:tracking-widest uppercase whitespace-nowrap cursor-pointer transition-colors duration-200 select-none ${
                   isActive
                     ? "text-zinc-900 dark:text-white"
                     : "text-zinc-400 hover:text-zinc-900 dark:text-[#8b8b8b] dark:hover:text-white"
@@ -112,6 +106,3 @@ const HeaderNavigation = () => {
 }
 
 export default HeaderNavigation
-
-
-

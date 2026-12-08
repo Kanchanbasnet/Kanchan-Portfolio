@@ -1,46 +1,51 @@
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Link } from "react-router"
-import HeaderNavigation from "../../components/FooterNavigation"
 import Seo from "../../components/Seo"
-import Footer from "../../components/Footer"
+import ImageModal from "../../components/ImageModal"
 import profileImg from "../../assets/images/image.png"
 
 const HomePage = () => {
+  const [isImageOpen, setIsImageOpen] = useState(false)
+
   return (
-    <div className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-white flex flex-col relative overflow-hidden font-['Outfit'] transition-colors duration-300">
+    <>
       <Seo
         title="Kanchan Basnet - Software Engineer"
         description="Software engineer who loves breaking things to understand how they work, finding patterns in chaos, and turning messes into something that makes sense."
         pathName=""
       />
 
-      <HeaderNavigation />
-
-      <main className="flex-grow flex items-center justify-center px-4 sm:px-10 md:px-16 lg:px-20 py-20 pb-24 sm:pb-28">
+      <main className="flex-1 flex items-center justify-center px-5 sm:px-10 md:px-16 lg:px-20 py-6 sm:py-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="max-w-4xl w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14 lg:gap-16"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="max-w-4xl w-full min-w-0 flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 md:gap-14 lg:gap-16"
         >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
+          <motion.button
+            type="button"
+            onClick={() => setIsImageOpen(true)}
+            aria-label="View profile picture"
+            initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full overflow-hidden shrink-0 border border-zinc-200 dark:border-white/10 shadow-2xl relative bg-zinc-100 dark:bg-[#1c1c1c] transition-colors duration-200"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full overflow-hidden shrink-0 border border-zinc-200 dark:border-white/10 shadow-2xl relative bg-zinc-100 dark:bg-[#1c1c1c] transition-colors duration-200 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-400"
           >
             <img
               src={profileImg}
               alt="Kanchan Basnet"
               className="w-full h-full object-cover object-center"
             />
-          </motion.div>
+          </motion.button>
 
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col items-center md:items-start text-center md:text-left max-w-xl space-y-4"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="flex flex-col items-center md:items-start text-center md:text-left w-full min-w-0 max-w-xl space-y-3.5 sm:space-y-4"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white transition-colors duration-200">
               Hey, I'm Kanchan.
@@ -70,8 +75,12 @@ const HomePage = () => {
         </motion.div>
       </main>
 
-      <Footer />
-    </div>
+      <ImageModal
+        src={isImageOpen ? profileImg : null}
+        alt="Kanchan Basnet"
+        onClose={() => setIsImageOpen(false)}
+      />
+    </>
   )
 }
 
